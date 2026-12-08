@@ -27,3 +27,14 @@ void insertDivisi(List &L,adrDivisi p){
         }
     }
 }
+adrDivisi findDivisi(List &L,string namaDiv){
+    adrDivisi p = L.first;
+
+    while(p != nullptr){
+        if(p->info.namaDiv == namaDiv){
+            return p;
+        }
+        p = p->next;
+    }
+    return nullptr;
+}
