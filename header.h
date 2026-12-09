@@ -43,7 +43,8 @@ void insertDivisi(List &L,adrDivisi p);
 adrDivisi findDivisi(List &L,string namaDiv);
 void deleteDivisi(List &L,string namaDiv);
 void printDivisi(List L);
-adrAnggota createAnggota(anggota x);
+
+adrAnggota createAnggota(string id,string nama,string jabatan,int angkatan);
 void insertAnggota(List &L,string namaDiv, adrAnggota q);
 adrAnggota findAnggota(adrDivisi p, string id);
 void deleteAnggota(List &L,string namaDiv,string id);

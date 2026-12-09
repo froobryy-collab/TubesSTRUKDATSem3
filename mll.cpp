@@ -1,4 +1,5 @@
 #include "header.h"
+
 using namespace std;
 
 void createList(List &L){
@@ -6,13 +7,22 @@ void createList(List &L){
     L.last = nullptr;
 }
 adrDivisi createDivisi(string namaDiv){
-    adrDivisi p = new adrDivisi;
-
+    adrDivisi p;
     p->info.namaDiv = namaDiv;
     p->next = nullptr;
     p->prev = nullptr;
     p->childNext = nullptr;
 
+    return p;
+}
+adrAnggota createAnggota(string id,string nama,string jabatan,int angkatan){
+    adrAnggota p;
+    p->info.id = id;
+    p->info.nama = nama;
+    p->info.jabatan = jabatan;
+    p->info.angkatan = angkatan;
+    p->next = nullptr;
+    p->prev = nullptr;
     return p;
 }
 void insertDivisi(List &L,adrDivisi p){
