@@ -48,6 +48,10 @@ void printDivisi(List L){
 
 
 
+
+
+
+
 adrAnggota createAnggota(string id,string nama,string jabatan,int angkatan){
     adrAnggota p = new elmAnggota;
     p->info.id = id;
@@ -58,6 +62,55 @@ adrAnggota createAnggota(string id,string nama,string jabatan,int angkatan){
     p->prev = nullptr;
     p->childAnak = nullptr;
     return p;
+}
+adrAnggota findAnggota(adrDivisi p,string id){
+    if(p==nullptr){
+        return nullptr;
+    }
+    adrAnggota q = p->childAnggota;
+    while(q!=nullptr){
+        if(q->info.id==id){
+            return q;
+        }
+        q = q->next;
+    }
+    return q;
+}
+void insertAnggota(List &L,string namaDiv,adrAnggota q){
+    adrDivisi p = findDivisi(L,namaDiv);
+    if(p==nullptr){
+        cout<<"Divisi tidak ditemukan"<<endl;
+        delete q;
+        return;
+    }
+    if(p->childAnggota==nullptr){
+        p->childAnggota = q;
+    } else {
+        adrAnggota last = p->childAnggota;
+        while(last->next!=nullptr){
+            last = last->next;
+        }
+        last->next = q;
+        q->prev = last;
+        last = q;
+    }
+}
+void printAnggota(List L,string namaDiv){
+    adrDivisi p = findDivisi(L,namaDiv);
+    if(p==nullptr){
+        cout<<"Divisi tidak ditemukan"<<endl;
+        return;
+    }
+    adrAnggota q = p->childAnggota;
+    cout<<"-----Daftar Anggota Divisi "<<namaDiv<<"-----"<<endl;
+    if(q==nullptr){
+        cout<<"- Belum ada anggota"<<endl;
+        return;
+    }
+    while(q!=nullptr){
+        cout<<"- "<<q->info.nama<<"("<<q->info.id<<")"<<endl;
+        q = q->next;
+    }
 }
 
 
