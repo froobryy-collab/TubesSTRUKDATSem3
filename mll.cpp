@@ -16,13 +16,13 @@ adrDivisi createDivisi(string namaDiv){
     return p;
 }
 void insertDivisi(List &L,adrDivisi p){
-    if(p!=nullptr){
-        if(L.first!=nullptr){
-            p->prev = L.last;
-            L.last->next = p;
+    if(p != nullptr){
+        if(L.first== nullptr){
+            L.first = p;
             L.last = p;
         } else {
-            L.first = p;
+            p->prev = L.last;
+            L.last->next = p;
             L.last = p;
         }
     }
@@ -35,7 +35,7 @@ adrDivisi findDivisi(List &L,string namaDiv){
         }
         p = p->next;
     }
-    return p;
+    return nullptr;
 }
 void printDivisi(List L){
     adrDivisi p = L.first;
@@ -45,13 +45,6 @@ void printDivisi(List L){
         p = p->next;
     }
 }
-
-
-
-
-
-
-
 adrAnggota createAnggota(string id,string nama,string jabatan,int angkatan){
     adrAnggota p = new elmAnggota;
     p->info.id = id;
@@ -74,25 +67,32 @@ adrAnggota findAnggota(adrDivisi p,string id){
         }
         q = q->next;
     }
-    return q;
+    return nullptr;
 }
 void insertAnggota(List &L,string namaDiv,adrAnggota q){
-    adrDivisi p = findDivisi(L,namaDiv);
-    if(p==nullptr){
-        cout<<"Divisi tidak ditemukan"<<endl;
+     if (q == nullptr) {
+        return;
+    }
+
+    adrDivisi p = findDivisi(L, namaDiv);
+
+    if (p == nullptr) {
+        cout << "Divisi tidak ditemukan" << endl;
         delete q;
         return;
     }
-    if(p->childAnggota==nullptr){
+
+    if (p->childAnggota == nullptr) {
         p->childAnggota = q;
     } else {
         adrAnggota last = p->childAnggota;
-        while(last->next!=nullptr){
+
+        while (last->next != nullptr) {
             last = last->next;
         }
+
         last->next = q;
         q->prev = last;
-        last = q;
     }
 }
 void printAnggota(List L,string namaDiv){
