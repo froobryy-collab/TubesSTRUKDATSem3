@@ -97,13 +97,13 @@ void insertAnggota(List &L,string namaDiv,adrAnggota q){
 }
 void printAnggota(List L,string namaDiv){
     adrDivisi p = findDivisi(L,namaDiv);
-    if(p==nullptr){
+    if(p == nullptr){
         cout<<"Divisi tidak ditemukan"<<endl;
         return;
     }
     adrAnggota q = p->childAnggota;
     cout<<"-----Daftar Anggota Divisi "<<namaDiv<<"-----"<<endl;
-    if(q==nullptr){
+    if(q == nullptr){
         cout<<"- Belum ada anggota"<<endl;
         return;
     }
@@ -112,5 +112,3 @@ void printAnggota(List L,string namaDiv){
         q = q->next;
     }
 }
-
-
