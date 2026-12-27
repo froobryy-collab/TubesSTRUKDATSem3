@@ -1,88 +1,75 @@
 #ifndef HEADER_H_INCLUDED
 #define HEADER_H_INCLUDED
 #include <iostream>
-#include <string>
-
 using namespace std;
-
-struct anggota {
-    string id,nama,jabatan;
-    int angkatan;
-};
-
 struct divisi{
     string namaDiv;
 };
-
-struct anak {
+struct anggota{
+    string idAng,namaAng,jabatanAng;
+    int angkatan;
+};
+struct anak{
     string idAnak,namaAnak;
 };
-
 struct kolaborasi{
     string namaKegiatan;
 };
 
-typedef struct elmKolab *adrKolab;
-typedef struct elmAnak *adrAnak;
-typedef struct elmAnggota *adrAnggota;
 typedef struct elmDivisi *adrDivisi;
-
-struct elmKolab{
-    kolaborasi info;
-    adrDivisi d1,d2;
-    adrKolab next,prev;
-};
-
-struct elmAnak{
-    anak info;
-    adrAnak next,prev;
-};
-
-struct elmAnggota {
-    anggota info;
-    adrAnggota next,prev;
-    adrAnak childAnak;
-};
+typedef struct elmAnggota *adrAnggota;
+typedef struct elmAnak *adrAnak;
+typedef struct elmKolab *adrKolab;
 
 struct elmDivisi{
     divisi info;
     adrDivisi next,prev;
-    adrAnggota childAnggota;
+    adrAnggota anggotaNext;
 };
-
+struct elmAnggota{
+    anggota info;
+    adrAnggota next,prev;
+    adrAnak anakNext;
+};
+struct elmAnak{
+    anak info;
+    adrAnak next,prev;
+};
+struct elmKolab{
+    kolaborasi info;
+    adrKolab next;
+    adrDivisi d1,d2;
+};
 struct List{
     adrDivisi first,last;
 };
-struct ListKolab{
-    adrKolab first,last;
+struct LKolab{
+    adrKolab first;
 };
-
 
 void createList(List &L);
 adrDivisi createDivisi(string namaDiv);
 void insertDivisi(List &L,adrDivisi p);
 adrDivisi findDivisi(List &L,string namaDiv);
-void printDivisi(List L);
+void printAllDivisi(List L);
 
-adrAnggota createAnggota(string id, string nama, string jabatan, int angkatan);
-void insertAnggota(List &L, string namaDiv, adrAnggota q);
-adrAnggota findAnggota(adrDivisi p, string id);
-void deleteAnggota(List &L, string namaDiv, string id);
-void printAnggota(List L, string namaDiv);
+adrAnggota createAnggota(string id,string nama,string jabatan, int angkatan);
+void insertAnggota(List &L,string namaDiv,adrAnggota q);
+adrAnggota findAnggota(adrDivisi p,string id);
+void deleteAnggota(List &L,string namaDiv,string id);
+void printAnggotaByDivisi(List L,string namaDiv);
+int jumlahAllAnggotaByDivisi(List L,string namaDiv);
 
-adrAnak createAnak(string idAnak,string namaAnak);
+adrAnak createAnak(string id,string nama);
 void insertAnak(List &L,string idLO,adrAnak r);
-adrAnak findAnak(adrAnggota q,string idAnak);
+adrAnak findAnak(adrAnggota q,string id);
 void deleteAnak(List &L,string idLO,string idAnak);
-void printAnak(List L,string idLO);
-int jumlahAnak(adrAnggota q);
+void printAnakByLo(List L,string idLO);
+int jumlahAllAnak(adrAnggota q);
 
-void createKolab(ListKolab &LK);
-void insertKolab(ListKolab &LK,List L,string kegiatan,string d1,string d2);
-void deleteKolab(ListKolab &LK,string kegiatan);
-void printKegiatan(ListKolab LK);
-
-void printAll(List L);
-int hitungAnggota(List L, string namaDiv);
+void createKolab(LKolab &LK);
+void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2);
+void deleteKolab(LKolab &LK,string namaKegiatan);
+void printAllKolaborasi(LKolab LK);
 
 #endif // HEADER_H_INCLUDED
