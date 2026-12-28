@@ -13,9 +13,9 @@ adrDivisi createDivisi(string namaDiv){
     p->anggotaNext = nullptr;
     return p;
 }
-void insertDivisi(List &L, adrDivisi p){
-    if(p != nullptr){
-        if(L.first != nullptr){
+void insertDivisi(List &L,adrDivisi p){
+    if(p!=nullptr){
+        if(L.first!=nullptr){
             p->prev = L.last;
             L.last->next = p;
             L.last = p;
@@ -25,10 +25,10 @@ void insertDivisi(List &L, adrDivisi p){
         }
     }
 }
-adrDivisi findDivisi(List &L, string namaDiv){
+adrDivisi findDivisi(List &L,string namaDiv){
     adrDivisi p = L.first;
-    while(p != nullptr){
-        if(p->info.namaDiv == namaDiv){
+    while(p!=nullptr){
+        if(p->info.namaDiv==namaDiv){
             return p;
         }
         p = p->next;
@@ -43,6 +43,10 @@ void printAllDivisi(List L){
         p = p->next;
     }
 }
+
+
+
+
 
 adrAnggota createAnggota(string id,string nama,string jabatan,string angkatan){
     adrAnggota q = new elmAnggota;
@@ -126,7 +130,7 @@ void deleteAnggota(List &L,string namaDiv,string id){
     delete q;
 }
 void printAnggotaByDivisi(List L,string namaDiv){
-    adrDivisi p = findDivisi(L,namaDiv);
+    adrDivisi p =findDivisi(L,namaDiv);
     if(p==nullptr){
         cout<<"Divisi "<<namaDiv<<" tidak ditemukan"<<endl;
         return;
@@ -158,4 +162,156 @@ int jumlahAllAnggotaByDivisi(List L,string namaDiv){
         q = q->next;
     }
     return jumlah;
+}
+
+
+
+
+
+adrAnak createAnak(string id,string nama){
+    adrAnak r = new elmAnak;
+    r->info.idAnak = id;
+    r->info.namaAnak = nama;
+    r->next = nullptr;
+    r->prev = nullptr;
+    return r;
+}
+void insertAnak(List &L,string idLO,adrAnak r){
+    if(r==nullptr){
+        return;
+    }
+    adrAnggota q = findAnggota(findDivisi(L,"LO"),idLO);
+    if(q==nullptr || findAnak(q,r->info.idAnak)!=nullptr){
+        cout<<"Insert anak gagal: LO tidak ada atau ID anak sudah ada"<<endl;
+        delete r;
+    } else if(q->anakNext==nullptr){
+        q->anakNext = r;
+    } else {
+        adrAnak last = q->anakNext;
+        while(last->next!=nullptr){
+            last = last->next;
+        }
+        r->prev = last;
+        last->next = r;
+    }
+}
+adrAnak findAnak(adrAnggota q,string id){
+    if(q==nullptr){
+        return nullptr;
+    }
+    adrAnak r = q->anakNext;
+    while(r!=nullptr){
+        if(r->info.idAnak==id){
+            return r;
+        }
+        r = r->next;
+    }
+    return nullptr;
+}
+void deleteAnak(List &L,string idLO,string idAnak){
+    adrAnggota q = findAnggota(findDivisi(L,"LO"),idLO);
+    adrAnak r = findAnak(q,idAnak);
+    if(r==nullptr){
+        cout<<"Data LO atau anak tidak ditemukan"<<endl;
+        return;
+    }
+    if(r==q->anakNext){
+        q->anakNext = r->next;
+        if(q->anakNext!=nullptr){
+            q->anakNext->prev = nullptr;
+        }
+    } else if(r->next==nullptr){
+        r->prev->next = nullptr;
+    } else {
+        adrAnak prec = r->prev;
+        prec->next = r->next;
+        r->next->prev = prec;
+    }
+    r->next = nullptr;
+    r->prev = nullptr;
+    delete r;
+}
+void printAnakByLo(List L,string idLO){
+    adrAnggota q = findAnggota(findDivisi(L,"LO"),idLO);
+    if(q==nullptr){
+        cout<<"LO dengan id "<<idLO<<" tidak ditemukan"<<endl;
+        return;
+    }
+    cout<<"----- ANAK DARI LO "<<q->info.namaAng<<" -----"<<endl;
+    adrAnak r = q->anakNext;
+    if(r==nullptr){
+        cout<<"- Belum ada anak"<<endl;
+    }
+    while(r!=nullptr){
+        cout<<"- ID: "<<r->info.idAnak<<endl;
+        cout<<"Nama: "<<r->info.namaAnak<<endl;
+        r = r->next;
+    }
+}
+int jumlahAllAnak(adrAnggota q){
+    int jumlah = 0;
+    if(q!=nullptr){
+        adrAnak r = q->anakNext;
+        while(r!=nullptr){
+            jumlah++;
+            r = r->next;
+        }
+    }
+    return jumlah;
+}
+
+void createKolab(LKolab &LK){
+    LK.first = nullptr;
+}
+void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2){
+    adrDivisi p1 = findDivisi(L,d1);
+    adrDivisi p2 = findDivisi(L,d2);
+    if(p1==nullptr || p2==nullptr || p1==p2){
+        cout<<"Kolaborasi butuh dua divisi berbeda yang terdaftar"<<endl;
+        return;
+    }
+    adrKolab k = new elmKolab;
+    k->info.namaKegiatan = namaKegiatan;
+    k->d1 = p1;
+    k->d2 = p2;
+    k->next = nullptr;
+    if(LK.first==nullptr){
+        LK.first = k;
+    } else {
+        adrKolab last = LK.first;
+        while(last->next!=nullptr){
+            last = last->next;
+        }
+        last->next = k;
+    }
+}
+void deleteKolab(LKolab &LK,string namaKegiatan){
+    adrKolab k = LK.first;
+    adrKolab prec = nullptr;
+    while(k!=nullptr && k->info.namaKegiatan!=namaKegiatan){
+        prec = k;
+        k = k->next;
+    }
+    if(k==nullptr){
+        cout<<"Kegiatan "<<namaKegiatan<<" tidak ditemukan"<<endl;
+        return;
+    }
+    if(k==LK.first){
+        LK.first = k->next;
+    } else {
+        prec->next = k->next;
+    }
+    k->next = nullptr;
+    delete k;
+}
+void printAllKolaborasi(LKolab LK){
+    cout<<"----- DAFTAR KOLABORASI -----"<<endl;
+    adrKolab k = LK.first;
+    if(k==nullptr){
+        cout<<"- Belum ada kolaborasi"<<endl;
+    }
+    while(k!=nullptr){
+        cout<<"- "<<k->info.namaKegiatan<<" ("<<k->d1->info.namaDiv<<" & "<<k->d2->info.namaDiv<<")"<<endl;
+        k = k->next;
+    }
 }
