@@ -6,8 +6,7 @@ struct divisi{
     string namaDiv;
 };
 struct anggota{
-    string idAng,namaAng,jabatanAng;
-    int angkatan;
+    string idAng,namaAng,jabatanAng,angkatan;
 };
 struct anak{
     string idAnak,namaAnak;
@@ -53,7 +52,7 @@ void insertDivisi(List &L,adrDivisi p);
 adrDivisi findDivisi(List &L,string namaDiv);
 void printAllDivisi(List L);
 
-adrAnggota createAnggota(string id,string nama,string jabatan, int angkatan);
+adrAnggota createAnggota(string id,string nama,string jabatan,string angkatan);
 void insertAnggota(List &L,string namaDiv,adrAnggota q);
 adrAnggota findAnggota(adrDivisi p,string id);
 void deleteAnggota(List &L,string namaDiv,string id);
