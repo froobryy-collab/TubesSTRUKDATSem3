@@ -66,7 +66,8 @@ void deleteAnak(List &L,string idLO,string idAnak);
 void printAnakByLo(List L,string idLO);
 int jumlahAllAnak(adrAnggota q);
 
-void createKolab(LKolab &LK);
+void createListKolab(LKolab &LK);
+adrKolab createKolab(string namaKegiatan);
 void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2);
 void deleteKolab(LKolab &LK,string namaKegiatan);
 void printAllKolaborasi(LKolab LK);

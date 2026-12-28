@@ -35,6 +35,9 @@ adrDivisi findDivisi(List &L,string namaDiv){
     }
     return nullptr;
 }
+void deleteDivisi(List &L,string namaDiv){
+
+}
 void printAllDivisi(List L){
     adrDivisi p = L.first;
     cout<<"----- DIVISI KEPANITIAAN -----"<<endl;
@@ -260,8 +263,21 @@ int jumlahAllAnak(adrAnggota q){
     return jumlah;
 }
 
-void createKolab(LKolab &LK){
+
+
+
+
+
+void createListKolab(LKolab &LK){
     LK.first = nullptr;
+}
+adrKolab createKolab(LKolab &LK,string namaKegiatan){
+    adrKolab k = new elmKolab;
+    k->info.namaKegiatan = namaKegiatan;
+    k->d1 = nullptr;
+    k->d2 = nullptr;
+    k->next = nullptr;
+    return k;
 }
 void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2){
     adrDivisi p1 = findDivisi(L,d1);
@@ -270,16 +286,14 @@ void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2){
         cout<<"Kolaborasi butuh dua divisi berbeda yang terdaftar"<<endl;
         return;
     }
-    adrKolab k = new elmKolab;
-    k->info.namaKegiatan = namaKegiatan;
+    adrKolab k = createKolab(namaKegiatan);
     k->d1 = p1;
     k->d2 = p2;
-    k->next = nullptr;
-    if(LK.first==nullptr){
+    if(LK.first == nullptr){
         LK.first = k;
     } else {
         adrKolab last = LK.first;
-        while(last->next!=nullptr){
+        while(last->next != nullptr){
             last = last->next;
         }
         last->next = k;
