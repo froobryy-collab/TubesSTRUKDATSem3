@@ -50,7 +50,9 @@ void createList(List &L);
 adrDivisi createDivisi(string namaDiv);
 void insertDivisi(List &L,adrDivisi p);
 adrDivisi findDivisi(List &L,string namaDiv);
+void deleteDivisi(List &L, LKolab &LK, string namaDiv);
 void printAllDivisi(List L);
+void printAll(List L, LKolab LK);
 
 adrAnggota createAnggota(string id,string nama,string jabatan,string angkatan);
 void insertAnggota(List &L,string namaDiv,adrAnggota q);
@@ -69,6 +71,7 @@ int jumlahAllAnak(adrAnggota q);
 void createListKolab(LKolab &LK);
 adrKolab createKolab(string namaKegiatan);
 void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2);
+adrKolab findKolab(LKolab LK, string namaKegiatan);
 void deleteKolab(LKolab &LK,string namaKegiatan);
 void printAllKolaborasi(LKolab LK);
 

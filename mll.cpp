@@ -35,8 +35,37 @@ adrDivisi findDivisi(List &L,string namaDiv){
     }
     return nullptr;
 }
-void deleteDivisi(List &L,string namaDiv){
-
+void deleteDivisi(List &L, LKolab &LK, string namaDiv){
+    adrDivisi p = findDivisi(L,namaDiv);
+    if(p==nullptr){
+        cout<<"Divisi "<<namaDiv<<" tidak ditemukan"<<endl;
+        return;
+    }
+    adrKolab k = LK.first;
+    while(k!=nullptr){
+        adrKolab nextKolab = k->next;
+        if(k->d1==p||k->d2==p){
+            deleteKolab(LK,k->info.namaKegiatan);
+        }
+        k = nextKolab;
+    }
+    while(p->anggotaNext!=nullptr){
+        deleteAnggota(L,namaDiv,p->anggotaNext->info.idAng);
+    }
+    if(p==L.first&&p==L.last){
+        L.first= nullptr;
+        L.last = nullptr;
+    } else if(p==L.first){
+        L.first = p->next;
+        L.first->prev = nullptr;
+    } else if(p==L.last){
+        L.last = p->prev;
+        L.last->next = nullptr;
+    } else {
+        p->prev->next = p->next;
+        p->next->prev = p->prev;
+    }
+    delete p;
 }
 void printAllDivisi(List L){
     adrDivisi p = L.first;
@@ -46,8 +75,51 @@ void printAllDivisi(List L){
         p = p->next;
     }
 }
-
-
+void printAll(List L, LKolab LK){
+    cout << "----- INFORMASI KEPANITIAAN -----" << endl;
+    adrDivisi p = L.first;
+    if(p == nullptr){
+        cout << "- Belum ada divisi" << endl;
+        return;
+    }
+    while(p != nullptr){
+        cout << " " << p->info.namaDiv << endl;
+        adrAnggota ketua = nullptr;
+        adrAnggota q = p->anggotaNext;
+        while(q != nullptr && ketua == nullptr){
+            if(q->info.jabatanAng == "Ketua"){
+                ketua = q;
+            }
+            q = q->next;
+        }
+        if(ketua != nullptr){
+            cout << "- Ketua: " << ketua->info.namaAng;
+            cout << endl;
+        } else {
+            cout << "- Ketua: -" << endl;
+        }
+        cout << "- Anggota:" << endl;
+        bool adaAnggota = false;
+        q = p->anggotaNext;
+        while(q != nullptr){
+            if(q->info.jabatanAng != "Ketua"){
+                adaAnggota = true;
+                cout << "  - " << q->info.namaAng;
+                if(p->info.namaDiv == "LO"){
+                    cout << " (" << jumlahAllAnak(q) << " Anak)";
+                }
+                cout << endl;
+            }
+            q = q->next;
+        }
+        if(!adaAnggota){
+            cout << "  - Belum ada anggota" << endl;
+        }
+        cout << endl;
+        p = p->next;
+    }
+    printAllKolaborasi(LK);
+}
 
 
 
@@ -76,6 +148,34 @@ void insertAnggota(List &L,string namaDiv,adrAnggota q){
         cout<<"anggota dengan id ("<<q->info.idAng<<") sudah ada"<<endl;
         delete q;
         return;
+    }
+    if(q->info.jabatanAng == "Ketua"){
+        if(q->info.angkatan != "2024"){
+            cout<<"Ketua harus angkatan 2024"<<endl;
+            delete q;
+            return;
+        }
+        adrAnggota cek = p->anggotaNext;
+        while(cek != nullptr){
+            if(cek->info.jabatanAng == "Ketua"){
+                cout<<"Divisi "<<namaDiv<<" sudah memiliki Ketua ("<<cek->info.namaAng<<")"<<endl;
+                delete q;
+                return;
+            }
+            cek = cek->next;
+        }
+    } else if(namaDiv == "INTI"){
+        if(q->info.angkatan != "2024"){
+            cout<<"Anggota divisi INTI harus angkatan 2024"<<endl;
+            delete q;
+            return;
+        }
+    } else {
+        if(q->info.angkatan != "2025"){
+            cout<<"Anggota divisi "<<namaDiv<<" harus angkatan 2025"<<endl;
+            delete q;
+            return;
+        }
     }
     if(p->anggotaNext==nullptr){
         p->anggotaNext = q;
@@ -271,7 +371,7 @@ int jumlahAllAnak(adrAnggota q){
 void createListKolab(LKolab &LK){
     LK.first = nullptr;
 }
-adrKolab createKolab(LKolab &LK,string namaKegiatan){
+adrKolab createKolab(string namaKegiatan){
     adrKolab k = new elmKolab;
     k->info.namaKegiatan = namaKegiatan;
     k->d1 = nullptr;
@@ -298,6 +398,16 @@ void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2){
         }
         last->next = k;
     }
+}
+adrKolab findKolab(LKolab LK, string namaKegiatan){
+    adrKolab k = LK.first;
+    while(k != nullptr){
+        if(k->info.namaKegiatan == namaKegiatan){
+            return k;
+        }
+        k = k->next;
+    }
+    return nullptr;
 }
 void deleteKolab(LKolab &LK,string namaKegiatan){
     adrKolab k = LK.first;
