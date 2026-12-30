@@ -187,6 +187,7 @@ void insertAnggota(List &L,string namaDiv,adrAnggota q){
         last->next = q;
         q->prev = last;
     }
+    cout << "Berhasil menambah anggota " << q->info.namaAng << " ke divisi " << namaDiv << endl;
 }
 adrAnggota findAnggota(adrDivisi p,string id){
     if(p==nullptr){
@@ -230,6 +231,7 @@ void deleteAnggota(List &L,string namaDiv,string id){
             q->next->prev = q->prev;
         }
     }
+    cout << "Berhasil menghapus anggota " << q->info.namaAng << " (" << id << ") dari divisi " << namaDiv << endl;
     delete q;
 }
 void printAnggotaByDivisi(List L,string namaDiv){
@@ -287,6 +289,7 @@ void insertAnak(List &L,string idLO,adrAnak r){
     if(q==nullptr || findAnak(q,r->info.idAnak)!=nullptr){
         cout<<"Insert anak gagal: LO tidak ada atau ID anak sudah ada"<<endl;
         delete r;
+        return;
     } else if(q->anakNext==nullptr){
         q->anakNext = r;
     } else {
@@ -297,6 +300,7 @@ void insertAnak(List &L,string idLO,adrAnak r){
         r->prev = last;
         last->next = r;
     }
+    cout << "Berhasil menambah anak " << r->info.namaAnak << " ke LO " << q->info.namaAng << endl;
 }
 adrAnak findAnak(adrAnggota q,string id){
     if(q==nullptr){
@@ -332,6 +336,7 @@ void deleteAnak(List &L,string idLO,string idAnak){
     }
     r->next = nullptr;
     r->prev = nullptr;
+    cout << "Berhasil menghapus anak " << r->info.namaAnak << " (" << idAnak << ") dari LO " << q->info.namaAng << endl;
     delete r;
 }
 void printAnakByLo(List L,string idLO){
@@ -398,6 +403,7 @@ void insertKolab(LKolab &LK,List L,string namaKegiatan,string d1, string d2){
         }
         last->next = k;
     }
+    cout << "Berhasil menambah kolaborasi " << namaKegiatan << " (" << d1 << " & " << d2 << ")" << endl;
 }
 adrKolab findKolab(LKolab LK, string namaKegiatan){
     adrKolab k = LK.first;
@@ -426,6 +432,7 @@ void deleteKolab(LKolab &LK,string namaKegiatan){
         prec->next = k->next;
     }
     k->next = nullptr;
+    cout << "Berhasil menghapus kolaborasi " << namaKegiatan << endl;
     delete k;
 }
 void printAllKolaborasi(LKolab LK){
